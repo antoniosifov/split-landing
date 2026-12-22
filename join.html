@@ -75,6 +75,7 @@
       color: #333;
     }
     #fallback { display: none; margin-top: 16px; }
+    .learn { display: inline-block; margin-top: 4px; padding: 12px; font-size: 14px; color: #666; }
   </style>
 </head>
 <body>
@@ -88,18 +89,13 @@
     </a>
     <div id="fallback">
       <p style="margin-bottom: 12px; font-size: 13px;">Don't have the app yet?</p>
-      <!--
-        AT SUBMISSION: replace this with the real store links, one per platform:
-          https://apps.apple.com/app/split-ai/id<REAL_APPLE_ID>
-          https://play.google.com/store/apps/details?id=<REAL_PACKAGE_NAME>
-        It previously pointed at .../id000000000, which is not a real app: an
-        invited person who did not have Ceru landed on an App Store error.
-        Until the app is published there is no honest store link to give, so this
-        sends them to the site instead.
-      -->
-      <a class="btn btn-secondary" href="https://ceruapp.com" target="_blank" rel="noopener">
-        Learn about Ceru
+      <a class="btn btn-secondary" id="getIos" href="https://apps.apple.com/app/apple-store/id6759336973?pt=128566714&amp;ct=invite&amp;mt=8">
+        Download on the App Store
       </a>
+      <a class="btn btn-secondary" id="getAndroid" href="https://play.google.com/store/apps/details?id=com.splitai.app&amp;referrer=utm_source%3Dinvite%26utm_medium%3Djoin_page">
+        Get it on Google Play
+      </a>
+      <a class="learn" href="https://ceruapp.com" target="_blank" rel="noopener">Learn about Ceru</a>
     </div>
   </div>
 
@@ -114,6 +110,13 @@
     // The two carry different payloads and open different deep links. A guest
     // token is a signed JWT, so it keeps its dots, dashes and underscores — the
     // group code's alphanumeric strip would destroy it.
+    // A phone sees only its own store; a computer sees both.
+    var ua = navigator.userAgent;
+    var isAndroid = /Android/i.test(ua);
+    var isIos = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+    if (isAndroid) document.getElementById('getIos').style.display = 'none';
+    if (isIos) document.getElementById('getAndroid').style.display = 'none';
+
     var params = new URLSearchParams(window.location.search);
     var seg = window.location.pathname.split('/').filter(Boolean);
 

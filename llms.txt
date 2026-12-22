@@ -1,6 +1,6 @@
 # Ceru
 
-> Ceru is a mobile app for splitting group expenses: trips, dinners, shared homes, events and projects. You add an expense by voice, by a photo of the receipt, or by hand, and the app works out who owes whom. It has no ads. It is on the App Store for iPhone; Android is in closed testing.
+> Ceru is a mobile app for splitting group expenses: trips, dinners, shared homes, events and projects. You add an expense by voice, by a photo of the receipt, or by hand, and the app works out who owes whom. It has no ads. It is on the App Store for iPhone and on Google Play for Android.
 
 Ceru was previously developed under the working name SplitAI. It is made by Forma (https://forma-ltd.com/).
 
@@ -27,7 +27,7 @@ Ceru was previously developed under the working name SplitAI. It is made by Form
 ## Limits worth knowing
 
 - Voice input and receipt scanning need an internet connection, because the audio or photo is processed by AI services.
-- There is no public Android release yet. Android is in closed testing; write to av.studio.devs@gmail.com for a build.
+- Ceru Pro is sold on iPhone. On Android the app is free for now; Pro for Android is coming soon.
 - Ceru records debts and settlements; it does not move money between people.
 
 ## Privacy
@@ -40,6 +40,7 @@ Ceru was previously developed under the working name SplitAI. It is made by Form
 
 - [Website](https://ceruapp.com/): features, pricing and FAQ in English, Russian (https://ceruapp.com/?lang=ru) and Hebrew (https://ceruapp.com/?lang=he)
 - [App Store](https://apps.apple.com/app/id6759336973): download for iPhone
+- [Google Play](https://play.google.com/store/apps/details?id=com.splitai.app): download for Android
 - [Privacy policy](https://ceruapp.com/privacy.html)
 - [Terms of service](https://ceruapp.com/terms.html)
 - Contact: av.studio.devs@gmail.com
