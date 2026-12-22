@@ -19,8 +19,7 @@ const T = {
     stat_price: "$0 core features",
     stat_ads: "0 ads",
     qr_caption: "Scan to download",
-    android_top: "Closed testing on",
-    android_aria: "Closed testing on Android. Email us for a build.",
+    play_aria: "Get it on Google Play",
     r_meta: "Sep 17, 2026 · Table 7 · 4 guests",
     r_subtotal: "Subtotal",
     r_tip: "Tip 10%",
@@ -152,11 +151,10 @@ const T = {
     faq7_q: "Do my friends need the app?",
     faq7_a: "No. Add them as guests by name. If they join later by link, they keep their history.",
     faq8_q: "Is there an Android version?",
-    faq8_a: "Android is in closed testing. Write to us and we will send you a build.",
+    faq8_a: "Yes. Ceru is on Google Play. Pro for Android is coming soon.",
     cta_title: "Start splitting.",
     cta_sub: "No ads. No third party trackers. We don't sell your data.",
     cta_btn: "Download on the App Store",
-    cta_android: "Android is in closed testing. Write to us and we will send you a build.",
     g_tag: "Split expenses. Not friendships.",
     g_l1: "Groups, unlimited",
     g_l2: "Manual expenses, unlimited",
@@ -179,7 +177,7 @@ const T = {
     split_m_exact: "exact amount",
     split_m_1: "1 share",
     split_m_2: "2 shares",
-    footer_tm: "Apple, the Apple logo, and iPhone are trademarks of Apple Inc., registered in the U.S. and other countries and regions. App Store is a service mark of Apple Inc. Android is a trademark of Google LLC.",
+    footer_tm: "Apple, the Apple logo, and iPhone are trademarks of Apple Inc., registered in the U.S. and other countries and regions. App Store is a service mark of Apple Inc. Google Play and the Google Play logo are trademarks of Google LLC.",
     footer_text: '© 2026 <a href="https://forma-ltd.com/" target="_blank" rel="noopener">Forma</a>',
     footer_privacy: "Privacy",
     footer_terms: "Terms",
@@ -205,8 +203,7 @@ const T = {
     stat_price: "$0 за основное",
     stat_ads: "0 рекламы",
     qr_caption: "Наведите камеру",
-    android_top: "Закрытый тест на",
-    android_aria: "Закрытый тест на Android. Напишите нам, и мы пришлём сборку.",
+    play_aria: "Скачать из Google Play",
     r_meta: "17 сентября 2026 · Стол 7 · 4 гостя",
     r_subtotal: "Подытог",
     r_tip: "Чаевые 10%",
@@ -331,11 +328,10 @@ const T = {
     faq7_q: "Друзьям нужно приложение?",
     faq7_a: "Нет. Добавьте их как гостей по имени. Если позже они присоединятся по ссылке, история сохранится.",
     faq8_q: "Есть версия для Android?",
-    faq8_a: "Закрытый тест на Android. Напишите нам, и мы пришлём сборку.",
+    faq8_a: "Да, Ceru есть в Google Play. Pro для Android появится скоро.",
     cta_title: "Начни делить.",
     cta_sub: "Без рекламы. Без сторонних трекеров. Мы не продаём ваши данные.",
     cta_btn: "Загрузите в App Store",
-    cta_android: "Закрытый тест на Android. Напишите нам, и мы пришлём сборку.",
     g_tag: "Дели расходы. Не дружбу.",
     g_l1: "Группы, без лимита",
     g_l2: "Ручные расходы, без лимита",
@@ -366,7 +362,7 @@ const T = {
     alt_home: "Соседи по квартире болтают на залитой солнцем кухне",
     alt_flat: "Группа Flat 4B в Ceru: баланс $1,205.87 и октябрьские расходы общей квартиры",
     footer_text: '© 2026 <a href="https://forma-ltd.com/" target="_blank" rel="noopener">Forma</a>',
-    footer_tm: "Apple, логотип Apple и iPhone являются товарными знаками Apple Inc., зарегистрированными в США и других странах и регионах. App Store является знаком обслуживания Apple Inc. Android является товарным знаком Google LLC.",
+    footer_tm: "Apple, логотип Apple и iPhone являются товарными знаками Apple Inc., зарегистрированными в США и других странах и регионах. App Store является знаком обслуживания Apple Inc. Google Play и логотип Google Play являются товарными знаками Google LLC.",
     footer_privacy: "Конфиденциальность",
     footer_terms: "Условия",
     footer_delete: "Удаление аккаунта",
@@ -390,8 +386,7 @@ const T = {
     stat_price: "$0 לתכונות הליבה",
     stat_ads: "0 פרסומות",
     qr_caption: "סרקו להורדה",
-    android_top: "בדיקה סגורה עבור",
-    android_aria: "בדיקה סגורה עבור Android. כתבו לנו ונשלח לכם גרסה.",
+    play_aria: "כעת ב Google Play",
     r_meta: "17 בספטמבר 2026 · שולחן 7 · 4 סועדים",
     r_subtotal: "סכום ביניים",
     r_tip: "טיפ 10%",
@@ -495,7 +490,6 @@ const T = {
     cta_title: "התחילו לחלק.",
     cta_sub: "בלי פרסומות. בלי עוקבים של צד שלישי. אנחנו לא מוכרים את המידע שלכם.",
     cta_btn: "להורדה ב App Store",
-    cta_android: "בדיקה סגורה עבור Android. כתבו לנו ונשלח לכם גרסה.",
     g_tag: "מחלקים הוצאות. לא חברויות.",
     g_l1: "קבוצות, בלי הגבלה",
     g_l2: "הוצאות ידניות, בלי הגבלה",
@@ -526,7 +520,7 @@ const T = {
     faq9_q: "אפשר להעביר נתונים מ Splitwise?",
     faq9_a: "כן. ב Splitwise פותחים את הקבוצה ובוחרים Export as spreadsheet, ואז בוחרים את הקובץ הזה כשיוצרים קבוצה ב Ceru.",
     faq7_a: "לא. מוסיפים אותם כאורחים לפי שם. אם יצטרפו בהמשך דרך קישור, ההיסטוריה שלהם נשמרת.",
-    faq8_a: "בדיקה סגורה עבור Android. כתבו לנו ונשלח לכם גרסה.",
+    faq8_a: "כן, Ceru זמינה ב Google Play. Pro ל Android יגיע בקרוב.",
     nav_label: "ניווט ראשי",
     lang_label: "שפה",
     qr_alt: "קוד QR של Ceru ב App Store",
@@ -552,7 +546,7 @@ const T = {
     alt_home: "שותפים לדירה מפטפטים במטבח מואר בשמש",
     alt_flat: "קבוצת Flat 4B ב Ceru: יתרה של $1,205.87 והוצאות אוקטובר של דירת שותפים",
     footer_text: '© 2026 <a href="https://forma-ltd.com/" target="_blank" rel="noopener">Forma</a>',
-    footer_tm: "Apple, הלוגו של Apple ו iPhone הם סימנים מסחריים של Apple Inc., הרשומים בארה״ב ובמדינות ובאזורים אחרים. App Store הוא סימן שירות של Apple Inc.",
+    footer_tm: "Apple, הלוגו של Apple ו iPhone הם סימנים מסחריים של Apple Inc., הרשומים בארה״ב ובמדינות ובאזורים אחרים. App Store הוא סימן שירות של Apple Inc. Google Play והלוגו של Google Play הם סימנים מסחריים של Google LLC.",
     footer_privacy: "פרטיות",
     footer_terms: "תנאים",
     footer_delete: "מחיקת חשבון",
@@ -566,6 +560,13 @@ var qsa = function (s, r) { return Array.prototype.slice.call((r || document).qu
 function tr(key) {
   var s = T[curLang] || T.en;
   return s[key] != null ? s[key] : T.en[key];
+}
+
+/* On an Android phone the Download buttons in the nav lead to Google Play */
+if (/Android/i.test(navigator.userAgent)) {
+  qsa('a[data-i18n="nav_cta"]').forEach(function (a) {
+    a.href = "https://play.google.com/store/apps/details?id=com.splitai.app&referrer=utm_source%3Dsite%26utm_medium%3Dnav";
+  });
 }
 
 function setLang(lang) {
@@ -602,6 +603,8 @@ function setLang(lang) {
     var v = tr(el.getAttribute("data-i18n-alt"));
     if (v) el.setAttribute("alt", v);
   });
+  var badge = { ru: "ru", he: "iw" }[lang] || "en";
+  qsa(".play-img").forEach(function (img) { img.src = "assets/stores/google-play-" + badge + ".png"; });
   document.title = tr("doc_title");
   try { localStorage.setItem("lang", lang); } catch (e) {}
   splitTagline();
