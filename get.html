@@ -11,8 +11,11 @@
   A link straight to apps.apple.com previews as a bare icon, because Apple
   sets that page's image. This page carries Ceru's own cover for link
   previews (Threads, Telegram, WhatsApp read the tags below) and sends
-  people on to the App Store at once, tagged as campaign "site-qr" so App Store
-  Connect counts the downloads.
+  people on to their store at once.
+
+  Where they came from: /get?from=instagram is counted as "instagram" in App
+  Store Connect (campaign) and in Play Console (utm_source). Any tag works, no
+  need to add it here. Without one it is the QR code, which carries no tag.
 -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Ceru">
@@ -31,8 +34,16 @@
 <meta name="apple-itunes-app" content="app-id=6759336973">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<script>if (/Android/i.test(navigator.userAgent)) location.replace("https://play.google.com/store/apps/details?id=com.splitai.app&referrer=utm_source%3Dsite%26utm_medium%3Dqr");</script>
-<meta http-equiv="refresh" content="0;url=https://apps.apple.com/app/apple-store/id6759336973?pt=128566714&amp;ct=site-qr&amp;mt=8">
+<script>
+  var from = (new URLSearchParams(location.search).get("from") || "").toLowerCase().replace(/[^a-z0-9_-]/g, "").slice(0, 30);
+  var stores = {
+    ios: "https://apps.apple.com/app/apple-store/id6759336973?pt=128566714&ct=" + (from || "site-qr") + "&mt=8",
+    android: "https://play.google.com/store/apps/details?id=com.splitai.app&referrer=" +
+      encodeURIComponent(from ? "utm_source=" + from + "&utm_medium=get_link" : "utm_source=site&utm_medium=qr")
+  };
+  location.replace(/Android/i.test(navigator.userAgent) ? stores.android : stores.ios);
+</script>
+<noscript><meta http-equiv="refresh" content="0;url=https://apps.apple.com/app/apple-store/id6759336973?pt=128566714&amp;ct=site-qr&amp;mt=8"></noscript>
 <style>
   html,body{margin:0;background:#08130D;color:#fff;font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
   main{min-height:100vh;display:grid;place-items:center;text-align:center;padding:24px;box-sizing:border-box}
@@ -45,9 +56,13 @@
   <div>
     <img src="icon.png" alt="">
     <p>Opening the store…</p>
-    <p><a href="https://apps.apple.com/app/apple-store/id6759336973?pt=128566714&amp;ct=site-qr&amp;mt=8">Open Ceru on the App Store</a></p>
-    <p><a href="https://play.google.com/store/apps/details?id=com.splitai.app&amp;referrer=utm_source%3Dsite%26utm_medium%3Dqr">Get Ceru on Google Play</a></p>
+    <p><a id="ios" href="https://apps.apple.com/app/apple-store/id6759336973?pt=128566714&amp;ct=site-qr&amp;mt=8">Open Ceru on the App Store</a></p>
+    <p><a id="android" href="https://play.google.com/store/apps/details?id=com.splitai.app&amp;referrer=utm_source%3Dsite%26utm_medium%3Dqr">Get Ceru on Google Play</a></p>
   </div>
 </main>
+<script>
+  // Some in-app browsers block the jump above; the links have to count the same.
+  for (var id in stores) document.getElementById(id).href = stores[id];
+</script>
 </body>
 </html>
