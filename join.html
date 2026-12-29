@@ -7,97 +7,77 @@
   <meta property="og:title" content="You're invited to Ceru!" />
   <meta property="og:description" content="Tap to join the group and start splitting expenses." />
   <meta property="og:type" content="website" />
+  <meta name="robots" content="noindex" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: #f5f5f7;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: #08130D;
+      color: #fff;
+      display: grid;
+      place-items: center;
       min-height: 100vh;
-      padding: 24px;
+      padding: 24px 16px;
     }
-    .card {
-      background: #fff;
-      border-radius: 20px;
-      padding: 40px 32px;
-      max-width: 400px;
-      width: 100%;
-      text-align: center;
-      box-shadow: 0 4px 24px rgba(0,0,0,0.08);
-    }
-    .logo {
-      font-size: 48px;
-      margin-bottom: 16px;
-    }
-    h1 {
-      font-size: 24px;
-      font-weight: 700;
-      color: #1a1a1a;
-      margin-bottom: 8px;
-    }
-    p {
-      font-size: 15px;
-      color: #666;
-      margin-bottom: 32px;
-      line-height: 1.6;
+    main { width: 100%; max-width: 400px; text-align: center; }
+    .logo { width: 72px; height: 72px; border-radius: 16px; margin-bottom: 16px; }
+    h1 { font-size: 26px; line-height: 1.25; font-weight: 700; text-wrap: balance; }
+    .lead { color: #A9B3AD; margin-top: 8px; }
+    .code {
+      font: 600 20px/1.4 ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+      letter-spacing: 1px;
+      margin-top: 20px;
+      user-select: all;
+      -webkit-user-select: all;
     }
     .btn {
       display: block;
-      width: 100%;
-      padding: 16px;
-      border-radius: 14px;
-      font-size: 16px;
+      padding: 14px 16px;
+      border-radius: 12px;
       font-weight: 600;
       text-decoration: none;
-      margin-bottom: 12px;
-      cursor: pointer;
     }
-    .btn-primary {
-      background: #007AFF;
-      color: #fff;
+    .btn-primary { background: #30A46C; color: #06130C; margin-top: 20px; }
+    .btn-store { background: #272727; color: #fff; margin-top: 14px; text-align: center; }
+    a:focus-visible { outline: 2px solid #4CC285; outline-offset: 2px; }
+    .steps {
+      margin-top: 28px;
+      padding: 20px;
+      border-radius: 16px;
+      background: #181818;
+      text-align: start;
     }
-    .btn-secondary {
-      background: #f0f0f5;
-      color: #333;
-      font-size: 14px;
-    }
-    .code {
-      font-family: monospace;
-      font-size: 18px;
-      letter-spacing: 3px;
-      background: #f0f0f5;
-      padding: 12px 20px;
-      border-radius: 10px;
-      display: inline-block;
-      margin-bottom: 24px;
-      color: #333;
-    }
-    #fallback { display: none; margin-top: 16px; }
-    .learn { display: inline-block; margin-top: 4px; padding: 12px; font-size: 14px; color: #666; }
+    h2 { font-size: 18px; line-height: 1.35; }
+    ol { margin-top: 10px; padding-inline-start: 22px; color: #D5DAD7; }
+    li { margin-top: 8px; padding-inline-start: 4px; }
+    .learn { display: inline-block; margin-top: 16px; padding: 12px; color: #A9B3AD; }
+    [hidden] { display: none; }
   </style>
 </head>
 <body>
-  <div class="card">
-    <div class="logo">&#128184;</div>
-    <h1>You're invited!</h1>
-    <p>Open Ceru to join the group</p>
-    <div class="code" id="codeDisplay"></div>
-    <a class="btn btn-primary" id="openApp" href="#">
-      Open Ceru
-    </a>
-    <div id="fallback">
-      <p style="margin-bottom: 12px; font-size: 13px;">Don't have the app yet?</p>
-      <a class="btn btn-secondary" id="getIos" href="https://apps.apple.com/app/apple-store/id6759336973?pt=128566714&amp;ct=invite&amp;mt=8">
-        Download on the App Store
-      </a>
-      <a class="btn btn-secondary" id="getAndroid" href="https://play.google.com/store/apps/details?id=com.splitai.app&amp;referrer=utm_source%3Dinvite%26utm_medium%3Djoin_page">
-        Get it on Google Play
-      </a>
-      <a class="learn" href="https://ceruapp.com" target="_blank" rel="noopener">Learn about Ceru</a>
+  <main>
+    <img class="logo" src="/icon.png" alt="Ceru" />
+    <h1 data-t="title">You're invited to a group in Ceru</h1>
+    <p class="lead" data-t="lead">Shared expenses, and who owes whom.</p>
+    <div id="invite">
+      <p class="code" id="codeDisplay" dir="ltr" hidden></p>
+      <a class="btn btn-primary" id="openApp" href="#" data-t="open">Open in Ceru</a>
+      <section class="steps">
+        <h2 data-t="noApp">Don't have the app yet?</h2>
+        <ol>
+          <li data-t="step1">Install Ceru, it's free.</li>
+          <li data-t="step2">Create an account.</li>
+          <li id="stepReturn" data-t="step3">Come back to the invitation and tap the link again. You'll join the group.</li>
+        </ol>
+        <p class="lead" id="codeHint" hidden></p>
+        <a class="btn btn-store" id="getIos" href="https://apps.apple.com/app/apple-store/id6759336973?pt=128566714&amp;ct=invite&amp;mt=8" data-t="ios">Download on the App Store</a>
+        <a class="btn btn-store" id="getAndroid" href="https://play.google.com/store/apps/details?id=com.splitai.app&amp;referrer=utm_source%3Dinvite%26utm_medium%3Djoin_page" data-t="android">Get it on Google Play</a>
+      </section>
     </div>
-  </div>
+    <a class="learn" href="https://ceruapp.com" target="_blank" rel="noopener" data-t="learn">About Ceru</a>
+  </main>
 
   <script>
     // Four shapes reach this page, two per invite kind.
@@ -129,46 +109,54 @@
     if (!raw && seg.length > 1 && seg[0] === 'join') raw = seg[seg.length - 1];
     var code = (raw || '').replace(/[^a-zA-Z0-9]/g, '');
 
+    // The language of the phone, as in the app. Anything else reads English.
+    var TEXT = {
+      en: { title: "You're invited to a group in Ceru", lead: "Shared expenses, and who owes whom.", open: "Open in Ceru", noApp: "Don't have the app yet?", step1: "Install Ceru, it's free.", step2: "Create an account.", step3: "Come back to the invitation and tap the link again. You'll join the group.", hint: "Or tap “%s” in the app and enter the code above.", join: "Join", ios: "Download on the App Store", android: "Get it on Google Play", learn: "About Ceru", bad: "This link doesn't work", badLead: "Ask your friend to send the invitation again." },
+      ru: { title: "Вас пригласили в группу в Ceru", lead: "Общие расходы и кто кому должен.", open: "Открыть в Ceru", noApp: "Ещё нет приложения?", step1: "Установите Ceru, это бесплатно.", step2: "Создайте аккаунт.", step3: "Вернитесь к приглашению и нажмите на ссылку ещё раз. Вы окажетесь в группе.", hint: "Или нажмите в приложении «%s» и введите код, который указан выше.", join: "Вступить", ios: "Скачать в App Store", android: "Скачать в Google Play", learn: "О приложении Ceru", bad: "Эта ссылка не работает", badLead: "Попросите друга прислать приглашение ещё раз." },
+      uk: { title: "Вас запросили до групи в Ceru", lead: "Спільні витрати й хто кому винен.", open: "Відкрити в Ceru", noApp: "Ще немає застосунку?", step1: "Установіть Ceru, це безкоштовно.", step2: "Створіть акаунт.", step3: "Поверніться до запрошення й натисніть на посилання ще раз. Ви опинитеся в групі.", hint: "Або натисніть у застосунку «%s» і введіть код, указаний вище.", join: "Приєднатися", ios: "Завантажити в App Store", android: "Завантажити в Google Play", learn: "Про застосунок Ceru", bad: "Це посилання не працює", badLead: "Попросіть друга надіслати запрошення ще раз." },
+      he: { title: "הוזמנת לקבוצה ב-Ceru", lead: "הוצאות משותפות, ומי חייב למי.", open: "פתיחה ב-Ceru", noApp: "עדיין אין לך את האפליקציה?", step1: "מתקינים את Ceru, בחינם.", step2: "יוצרים חשבון.", step3: "חוזרים להזמנה ולוחצים שוב על הקישור. זהו, הצטרפת לקבוצה.", hint: "אפשר גם ללחוץ באפליקציה על „%s” ולהזין את הקוד שלמעלה.", join: "הצטרף", ios: "להורדה מ-App Store", android: "להורדה מ-Google Play", learn: "על Ceru", bad: "הקישור הזה לא עובד", badLead: "אפשר לבקש שישלחו את ההזמנה שוב." },
+      de: { title: "Du wurdest in eine Gruppe in Ceru eingeladen", lead: "Gemeinsame Ausgaben und wer wem etwas schuldet.", open: "In Ceru öffnen", noApp: "Noch keine App?", step1: "Installiere Ceru, kostenlos.", step2: "Erstelle ein Konto.", step3: "Geh zurück zur Einladung und tippe noch einmal auf den Link. Dann bist du in der Gruppe.", hint: "Oder tippe in der App auf „%s“ und gib den Code von oben ein.", join: "Beitreten", ios: "Im App Store laden", android: "Bei Google Play laden", learn: "Über Ceru", bad: "Dieser Link funktioniert nicht", badLead: "Bitte lass dir die Einladung noch einmal schicken." },
+      es: { title: "Te han invitado a un grupo en Ceru", lead: "Gastos compartidos y quién debe a quién.", open: "Abrir en Ceru", noApp: "¿Aún no tienes la app?", step1: "Instala Ceru, es gratis.", step2: "Crea una cuenta.", step3: "Vuelve a la invitación y toca el enlace otra vez. Ya estarás en el grupo.", hint: "O toca «%s» en la app e introduce el código de arriba.", join: "Unirse", ios: "Descargar en el App Store", android: "Descargar en Google Play", learn: "Sobre Ceru", bad: "Este enlace no funciona", badLead: "Pide que te envíen la invitación otra vez." },
+      ar: { title: "تمت دعوتك إلى مجموعة في Ceru", lead: "مصاريف مشتركة، ومن يدين لمن.", open: "فتح في Ceru", noApp: "ليس لديك التطبيق بعد؟", step1: "ثبّت Ceru مجانًا.", step2: "أنشئ حسابًا.", step3: "ارجع إلى الدعوة واضغط على الرابط مرة أخرى، وستنضم إلى المجموعة.", hint: "أو اضغط في التطبيق على «%s» وأدخل الرمز أعلاه.", join: "انضمام", ios: "تنزيل من App Store", android: "تنزيل من Google Play", learn: "عن Ceru", bad: "هذا الرابط لا يعمل", badLead: "اطلب إرسال الدعوة مرة أخرى." },
+      kk: { title: "Сізді Ceru қолданбасындағы топқа шақырды", lead: "Ортақ шығындар және кім кімге қарыз.", open: "Ceru-де ашу", noApp: "Қолданба әлі жоқ па?", step1: "Ceru қолданбасын орнатыңыз, ол тегін.", step2: "Аккаунт ашыңыз.", step3: "Шақыруға қайта оралып, сілтемені тағы бір рет басыңыз. Сонда топқа қосыласыз.", hint: "Немесе қолданбада «%s» түймесін басып, жоғарыдағы кодты енгізіңіз.", join: "Қосылу", ios: "App Store-дан жүктеу", android: "Google Play-ден жүктеу", learn: "Ceru туралы", bad: "Бұл сілтеме жұмыс істемейді", badLead: "Шақыруды қайта жіберуін сұраңыз." }
+    };
+    var lang = 'en';
+    (navigator.languages || [navigator.language || 'en']).some(function(l) {
+      var short = l.toLowerCase().split('-')[0].replace('iw', 'he');
+      if (TEXT[short]) { lang = short; return true; }
+    });
+    var t = TEXT[lang];
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === 'he' || lang === 'ar' ? 'rtl' : 'ltr';
+    document.querySelectorAll('[data-t]').forEach(function(el) {
+      el.textContent = t[el.getAttribute('data-t')];
+    });
+
+    var deepLink = null;
     if (token && /^[A-Za-z0-9._~+/-]+=*$/.test(token)) {
-      var deepLink = 'splitai://invite/' + encodeURIComponent(token);
       // The token is a credential, not something to put on screen for a
       // bystander to read or a screenshot to carry.
-      document.getElementById('codeDisplay').textContent = 'Personal invite';
-      document.getElementById('openApp').href = deepLink;
-
-      document.getElementById('openApp').addEventListener('click', function(e) {
-        e.preventDefault();
-        window.location.href = deepLink;
-        setTimeout(function() {
-          document.getElementById('fallback').style.display = 'block';
-        }, 2000);
-      });
-
-      window.location.href = deepLink;
-      setTimeout(function() {
-        document.getElementById('fallback').style.display = 'block';
-      }, 2500);
+      deepLink = 'splitai://invite/' + encodeURIComponent(token);
     } else if (code.length >= 8) {
-      var deepLink = 'splitai://join/' + code;
-      var formatted = code.slice(0, 4) + '\u00a0' + code.slice(4, 8) + '\u00a0' + code.slice(8);
-      document.getElementById('codeDisplay').textContent = formatted;
+      deepLink = 'splitai://join/' + code;
+      var display = document.getElementById('codeDisplay');
+      // Shown exactly as it has to be typed.
+      display.textContent = code;
+      display.hidden = false;
+      var hint = document.getElementById('codeHint');
+      hint.textContent = t.hint.replace('%s', t.join);
+      hint.hidden = false;
+    }
+
+    if (deepLink) {
       document.getElementById('openApp').href = deepLink;
-
-      document.getElementById('openApp').addEventListener('click', function(e) {
-        e.preventDefault();
-        window.location.href = deepLink;
-        setTimeout(function() {
-          document.getElementById('fallback').style.display = 'block';
-        }, 2000);
-      });
-
-      // Auto-redirect on page load
-      window.location.href = deepLink;
-      setTimeout(function() {
-        document.getElementById('fallback').style.display = 'block';
-      }, 2500);
+      // Straight into the app for whoever has it. The page stays behind it
+      // with the steps for whoever does not.
+      if (isIos || isAndroid) window.location.href = deepLink;
     } else {
-      document.getElementById('codeDisplay').textContent = 'Invalid code';
+      document.getElementById('invite').hidden = true;
+      document.querySelector('h1').textContent = t.bad;
+      document.querySelector('.lead').textContent = t.badLead;
     }
   </script>
 </body>
